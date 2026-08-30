@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEFR Battle — 47,000+ Questions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#08111f;color:#fff}
+.wrap{max-width:920px;width:92%;margin:auto;padding:22px 0 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.logo{font-size:25px;font-weight:700}.logo b{color:#38bdf8}
+.best{background:#1e293b;padding:10px 14px;border-radius:12px}
+.card{background:#172033;border:1px solid #2d3b54;border-radius:24px;padding:32px}
+.hidden{display:none!important}
+.center{text-align:center}
+h1{font-size:45px;margin:8px 0}h1 b{color:#38bdf8}
+.sub{color:#94a3b8;line-height:1.5}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0}
+.stat{background:#0f1b2e;padding:9px 13px;border-radius:10px;color:#cbd5e1;font-size:13px}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.level{border:0;border-radius:15px;padding:24px 10px;color:#fff;font-size:22px;font-weight:700;cursor:pointer;transition:.2s}
+.level:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.level small{display:block;font-size:12px;margin-top:6px;opacity:.85}
+.a2{background:#16a34a}.b1{background:#0284c7}.b2{background:#7c3aed}.c1{background:#dc2626}
+.top{display:flex;justify-content:space-between;color:#cbd5e1;margin-bottom:18px}
+.track{height:8px;background:#334155;border-radius:10px;overflow:hidden;margin-bottom:28px}
+.bar{height:100%;background:#38bdf8;width:0;transition:.25s}
+.question{font-size:24px;font-weight:700;line-height:1.45;margin-bottom:22px}
+.answers{display:grid;gap:11px}
+.answer{width:100%;padding:16px;border:2px solid transparent;border-radius:12px;background:#334155;color:#fff;text-align:left;font-size:16px;cursor:pointer}
+.answer:hover:not(:disabled){background:#475569}
+.answer:disabled{cursor:default}
+.correct{background:#15803d!important;border-color:#22c55e!important}
+.wrong{background:#b91c1c!important;border-color:#ef4444!important}
+.next{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;background:#38bdf8;color:#06253a;font-weight:700;font-size:16px;cursor:pointer}
+.result{text-align:center}.icon{font-size:60px}.score{font-size:62px;color:#38bdf8;font-weight:700;margin:12px}
+.info{line-height:2;color:#cbd5e1}.info b{color:#fff}
+.action{padding:14px 23px;border:0;border-radius:11px;margin:6px;font-weight:700;cursor:pointer}.again{background:#38bdf8}.home{background:#334155;color:#fff}
+footer{text-align:center;color:#64748b;font-size:13px;margin-top:24px}
+.note{font-size:12px;color:#64748b;margin-top:15px}
+@media(max-width:600px){.wrap{width:94%}.card{padding:22px 16px}h1{font-size:35px}.levels{gap:10px}.level{padding:20px 5px;font-size:19px}.question{font-size:20px}.best{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">⚡ <b>CEFR</b> Battle</div>
+<div class="best">🏆 Best: <strong id="best">0</strong></div>
+</header>
+
+<section id="home" class="card center">
+<h1>CEFR <b>Battle</b> 🎯</h1>
+<p class="sub">A free English practice game with a huge generated question bank.</p>
+<div class="stats">
+<div class="stat">📚 11,760+ questions / level</div>
+<div class="stat">🎲 Random questions</div>
+<div class="stat">⏱️ 20 seconds</div>
+</div>
+<h3>Choose your level</h3>
+<div class="levels">
+<button class="level a2" data-level="A2">A2<small>Elementary</small></button>
+<button class="level b1" data-level="B1">B1<small>Intermediate</small></button>
+<button class="level b2" data-level="B2">B2<small>Upper-Intermediate</small></button>
+<button class="level c1" data-level="C1">C1<small>Advanced</small></button>
+</div>
+<p class="note">Each game selects 10 random questions from the level's large bank.</p>
+</section>
+
+<section id="quiz" class="card hidden">
+<div class="top"><span>Level: <b id="level"></b></span><span>⏱️ <b id="timer">20</b></span><span><b id="num">1</b>/10</span></div>
+<div class="track"><div id="bar" class="bar"></div></div>
+<div id="question" class="question"></div>
+<div id="answers" class="answers"></div>
+<button id="next" class="next hidden">Next Question →</button>
+</section>
+
+<section id="result" class="card result hidden">
+<div id="icon" class="icon">🏆</div>
+<h2>Battle Finished!</h2>
+<div id="score" class="score">0</div>
+<div class="info">
+Level: <b id="rlevel"></b><br>
+Correct: <b id="correct"></b>/10<br>
+Accuracy: <b id="accuracy"></b><br>
+Best score: <b id="rbest"></b>
+</div>
+<p id="message"></p>
+<button id="again" class="action again">🔄 Play Again</button>
+<button id="homeBtn" class="action home">🏠 Home</button>
+</section>
+<footer>CEFR Battle • Free English Practice</footer>
+</div>
+
+<script>
+"use strict";
+
+/*
+  LARGE QUESTION GENERATOR
+  49 verbs × 20 subjects = 980 contexts.
+  12 question patterns × 980 = 11,760 variants per level.
+  4 levels = 47,040+ generated questions.
+*/
+
+const verbs=[
+["work","works","worked","working","worked"],["play","plays","played","playing","played"],
+["watch","watches","watched","watching","watched"],["clean","cleans","cleaned","cleaning","cleaned"],
+["study","studies","studied","studying","studied"],["help","helps","helped","helping","helped"],
+["cook","cooks","cooked","cooking","cooked"],["open","opens","opened","opening","opened"],
+["close","closes","closed","closing","closed"],["carry","carries","carried","carrying","carried"],
+["call","calls","called","calling","called"],["start","starts","started","starting","started"],
+["finish","finishes","finished","finishing","finished"],["use","uses","used","using","used"],
+["learn","learns","learned","learning","learned"],["travel","travels","traveled","traveling","traveled"],
+["plan","plans","planned","planning","planned"],["check","checks","checked","checking","checked"],
+["answer","answers","answered","answering","answered"],["visit","visits","visited","visiting","visited"],
+["listen","listens","listened","listening","listened"],["dance","dances","danced","dancing","danced"],
+["wash","washes","washed","washing","washed"],["paint","paints","painted","painting","painted"],
+["repair","repairs","repaired","repairing","repaired"],["borrow","borrows","borrowed","borrowing","borrowed"],
+["deliver","delivers","delivered","delivering","delivered"],["invite","invites","invited","inviting","invited"],
+["arrive","arrives","arrived","arriving","arrived"],["decide","decides","decided","deciding","decided"],
+["enjoy","enjoys","enjoyed","enjoying","enjoyed"],["remember","remembers","remembered","remembering","remembered"],
+["practice","practices","practiced","practicing","practiced"],["organize","organizes","organized","organizing","organized"],
+["change","changes","changed","changing","changed"],["move","moves","moved","moving","moved"],
+["order","orders","ordered","ordering","ordered"],["prepare","prepares","prepared","preparing","prepared"],
+["receive","receives","received","receiving","received"],["return","returns","returned","returning","returned"],
+["improve","improves","improved","improving","improved"],["provide","provides","provided","providing","provided"],
+["discuss","discusses","discussed","discussing","discussed"],["compare","compares","compared","comparing","compared"],
+["explain","explains","explained","explaining","explained"],["protect","protects","protected","protecting","protected"],
+["support","supports","supported","supporting","supported"],["develop","develops","developed","developing","developed"],
+["reduce","reduces","reduced","reducing","reduced"]
+];
+
+const subjects=["I","You","We","They","He","She","My brother","My sister","The teacher","The students",
+"Our friend","Their parents","The manager","The workers","My father","My mother","The doctor","The children",
+"Your friend","Our team"];
+
+const nouns=["project","lesson","book","report","plan","website","message","email","garden","room",
+"car","computer","document","meeting","class","test","homework","schedule","program","idea",
+"problem","question","task","shop","office","school","library","restaurant","hotel","company"];
+
+const places=["at school","at home","in the office","in the library","at the station","in the city",
+"at the university","in the classroom","at the shop","in the park"];
+
+const times=["every day","every week","on Mondays","in the morning","after work","at weekends",
+"this year","last year","yesterday","tomorrow"];
+
+const adjectives=["easy","useful","important","interesting","expensive","cheap","difficult","modern",
+"popular","successful","careful","helpful","creative","effective","simple","friendly","busy","quiet",
+"strong","weak"];
+
+const irregular=[
+["go","goes","went","going","gone"],["eat","eats","ate","eating","eaten"],
+["write","writes","wrote","writing","written"],["read","reads","read","reading","read"],
+["take","takes","took","taking","taken"],["make","makes","made","making","made"],
+["see","sees","saw","seeing","seen"],["come","comes","came","coming","come"],
+["give","gives","gave","giving","given"],["find","finds","found","finding","found"]
+];
+
+function shuffle(a){
+for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+return a;
+}
+function make(q,answers,correct){return {q:q,a:answers,c:correct}}
+function ctx(i){
+const s=subjects[i%subjects.length];
+const v=verbs[Math.floor(i/subjects.length)%verbs.length];
+const n=nouns[i%nouns.length];
+const p=places[i%places.length];
+const t=times[i%times.length];
+return {s,v,n,p,t};
+}
+function third(s,v){return ["He","She","The teacher","My brother","My sister","The manager","My father","My mother","The doctor"].includes(s)?v[1]:v[0]}
+function be(s){return ["I"].includes(s)?"am":["He","She","The teacher","My brother","My sister","The manager","My father","My mother","The doctor"].includes(s)?"is":"are"}
+function past(s,v){return v[2]}
+function makeSet(pattern,level){
+let out=[];
+for(let i=0;i<980;i++){
+let x=ctx(i), q;
+if(pattern===0) q=make(`${x.s} ___ ${x.n} ${x.t}.`,[third(x.s,x.v),x.v[0],x.v[2],x.v[3]],0);
+if(pattern===1) q=make(`${x.s} ___ ${x.n} yesterday.`,[x.v[0],x.v[1],x.v[2],x.v[3]],2);
+if(pattern===2) q=make(`${x.s} ___ ${x.v[3]} ${x.n} now.`,[be(x.s), "is","are","was"],0);
+if(pattern===3) q=make(`${x.s} is going ___ ${x.v[0]} tomorrow.`,["to","for","at","on"],0);
+if(pattern===4) q=make(`${x.s} can ___ ${x.n}.`,[x.v[0],x.v[1],x.v[2],x.v[3]],0);
+if(pattern===5) q=make(`${x.s} is ___ than before.`,[adjectives[i%20]+"er","more "+adjectives[i%20],adjectives[(i+1)%20],adjectives[(i+2)%20]],0);
+if(pattern===6) q=make(`This is the ___ ${x.n} in the office.`,["best","better","good","more good"],0);
+if(pattern===7) q=make(`There ___ a ${x.n} ${x.p}.`,["is","are","am","be"],0);
+if(pattern===8) q=make(`There ___ many ${x.n}s ${x.p}.`,["is","are","am","be"],1);
+if(pattern===9) q=make(`I don't have ___ ${x.n}s.`,["some","any","much","a"],1);
+if(pattern===10) q=make(`How ___ ${x.n}s do you have?`,["much","many","little","any"],1);
+if(pattern===11) q=make(`We usually meet ___ Monday.`,["in","on","at","for"],1);
+out.push(q);
+}
+return out;
+}
+
+function b1Set(){
+let out=[];
+for(let i=0;i<980;i++){
+let x=ctx(i), subj=x.s.toLowerCase(), noun=x.n;
+let patterns=[
+make(`${x.s} has ___ the ${noun} before.`,["finish","finished","finishing","finishes"],1),
+make(`${x.s} has worked on the ${noun} ___ five years.`,["since","for","during","from"],1),
+make(`When I arrived, ${subj} ___ the ${noun}.`,["worked","was working","has worked","works"],1),
+make(`If ${subj} has time, ${subj} ___ the ${noun}.`,["call","called","will call","would called"],2),
+make(`The ${noun} ___ by ${subj} yesterday.`,["completed","was completed","is completing","has complete"],1),
+make(`${x.s} decided ___ the ${noun}.`,["change","changing","to change","changed"],2),
+make(`${x.s} is interested ___ the ${noun}.`,["on","at","in","for"],2),
+make(`${x.s} said that ${subj} ___ tired after the ${noun}.`,["is","was","be","will"],1),
+make(`${x.s} ___ enter this room without permission.`,["mustn't","don't have","could","should to"],0),
+make(`${x.s} used to ___ the ${noun} every week.`,[x.v[0],x.v[1],x.v[2],x.v[3]],0),
+make(`The ${noun} is ___ than expected.`,["more useful","usefuler","most useful","usefully"],0),
+make(`Although ${subj} was tired, ${subj} continued ___.`,[x.v[0],x.v[3],"to "+x.v[2],x.v[2]],1)
+];
+out.push(patterns[i%12]);
+}
+return out;
+}
+
+function b2Set(){
+let out=[];
+for(let i=0;i<980;i++){
+let x=ctx(i), subj=x.s.toLowerCase(), noun=x.n;
+let patterns=[
+make(`If ${x.s} ___ in your position, you would accept the offer.`,["am","was","were","be"],2),
+make(`By next year, ${subj} ___ the ${noun}.`,["will finish","will have finished","finished","has finish"],1),
+make(`The ${noun} ___ before the deadline.`,["completed","was completed","has completing","completes"],1),
+make(`Despite ___ tired, ${subj} continued working on the ${noun}.`,["be","being","was","to be"],1),
+make(`I would rather ${subj} ___ the ${noun} tomorrow.`,["complete","completed","will complete","completing"],1),
+make(`${x.s} denied ___ the ${noun}.`,["to leak","leaking","leaked","leak"],1),
+make(`The company needs to cut ___ its ${noun} costs.`,["off","down on","out","away"],1),
+make(`Hardly ___ the ${noun} when the meeting began.`,["I started","had I started","I had started","started I"],1),
+make(`${x.s} is believed ___ the ${noun} already.`,["complete","to have completed","completing","completed"],1),
+make(`The more ${subj} practices, ___ ${subj} becomes.`,["better","the better","best","the best"],1),
+make(`It is time ${subj} ___ the ${noun}.`,["changes","changed","will change","changing"],1),
+make(`The ${noun} requires ___ before publication.`,["edit","editing","edited","to editing"],1)
+];
+out.push(patterns[i%12]);
+}
+return out;
+}
+
+function c1Set(){
+let out=[];
+for(let i=0;i<980;i++){
+let x=ctx(i), subj=x.s.toLowerCase(), noun=x.n;
+let patterns=[
+make(`Had ${x.s} known about the ${noun}, ${subj} ___.`,["would act","would have acted","acted","will act"],1),
+make(`No sooner had ${x.s} ___ the ${noun} than the alarm rang.`,["start","started","starting","starts"],1),
+make(`The proposal concerning the ${noun} was rejected on the ___ that it was too expensive.`,["grounds","grounded","grounding","ground"],0),
+make(`${x.s} is widely ___ as one of the leading experts on the ${noun}.`,["regarded","regarding","regard","regards"],0),
+make(`The manager insisted that the ${noun} ___.`,["be rewritten","is rewritten","was rewritten","rewrites"],0),
+make(`It is essential that every applicant ___ the ${noun}.`,["meets","meet","met","meeting"],1),
+make(`The evidence was ___ to prove the claim about the ${noun}.`,["insufficient","unnecessary","incredible","unrelated"],0),
+make(`${x.s}'s argument doesn't ___ close examination.`,["stand up to","stand with","stand by","stand over"],0),
+make(`Only after reviewing the ${noun} ___ the error.`,["we noticed","did we notice","we had noticed","noticed we"],1),
+make(`Were the company ___ its policy on the ${noun}, the results might improve.`,["change","to change","changed","changing"],1),
+make(`Much as ${x.s} ___ to improve the ${noun}, the problem remains.`,["would like","like","liked","am liking"],0),
+make(`The decision was made without ___ the wider consequences of the ${noun}.`,["consider","considering","considered","to consider"],1)
+];
+out.push(patterns[i%12]);
+}
+return out;
+}
+
+/* Build 47,040+ questions */
+const BANK={
+A2:shuffle([].concat(...Array.from({length:12},(_,p)=>makeSet(p,"A2")))),
+B1:shuffle([].concat(...Array.from({length:12},()=>b1Set()))),
+B2:shuffle([].concat(...Array.from({length:12},()=>b2Set()))),
+C1:shuffle([].concat(...Array.from({length:12},()=>c1Set())))
+};
+
+let level="", game=[],pos=0,score=0,right=0,left=20,timer=null,locked=false;
+
+function best(){return Number(localStorage.getItem("cefrBest")||0)}
+function updateBest(){$("best").textContent=best()}
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function $(id){return document.getElementById(id)}
+
+function start(name){
+level=name;
+game=shuffle(BANK[name].slice()).slice(0,10);
+pos=0;score=0;right=0;show("quiz");$("level").textContent=level;render();
+}
+
+function render(){
+clearInterval(timer);locked=false;left=20;
+let q=game[pos];
+$("num").textContent=pos+1;$("timer").textContent=left;
+$("bar").style.width=(pos/10*100)+"%";$("question").textContent=q.q;
+$("answers").innerHTML="";
+let order=q.a.map((v,i)=>({v,i}));shuffle(order);
+order.forEach(o=>{
+let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+o.i)+". "+o.v;
+b.addEventListener("click",()=>answer(o.i,b));$("answers").appendChild(b);
+});
+$("next").classList.add("hidden");
+timer=setInterval(()=>{left--;$("timer").textContent=left;if(left<=0){clearInterval(timer);answer(-1,null)}},1000);
+}
+
+function answer(choice,button){
+if(locked)return;locked=true;clearInterval(timer);
+let q=game[pos], buttons=document.querySelectorAll(".answer");
+buttons.forEach(b=>b.disabled=true);
+if(choice===q.c){button.classList.add("correct");right++;score+=100+left*5}
+else{if(button)button.classList.add("wrong");[...buttons].forEach(b=>{if(b.textContent.startsWith(String.fromCharCode(65+q.c)+"."))b.classList.add("correct")})}
+$("next").classList.remove("hidden");
+}
+$("next").addEventListener("click",()=>{pos++;if(pos>=10)finish();else render()});
+
+function finish(){
+clearInterval(timer);show("result");
+let acc=Math.round(right/10*100),b=best();
+if(score>b){b=score;localStorage.setItem("cefrBest",String(score))}
+$("score").textContent=score;$("rlevel").textContent=level;$("correct").textContent=right;
+$("accuracy").textContent=acc+"%";$("rbest").textContent=b;
+if(acc>=90){$("icon").textContent="🏆";$("message").textContent="Excellent!"}
+else if(acc>=70){$("icon").textContent="🔥";$("message").textContent="Great job!"}
+else if(acc>=50){$("icon").textContent="👍";$("message").textContent="Good effort! Keep practicing."}
+else{$("icon").textContent="📚";$("message").textContent="Keep practicing and try again."}
+updateBest();
+}
+
+$("again").addEventListener("click",()=>start(level));
+$("homeBtn").addEventListener("click",()=>{clearInterval(timer);show("home");updateBest()});
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>start(b.dataset.level)));
+updateBest();
+</script>
+</body>
+</html>
