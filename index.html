@@ -1,0 +1,1221 @@
+[30/08/2026 11:00] YUJAVEL: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CEFR Battle</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+.container {
+    width: 92%;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px 0 40px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.best {
+    background: #1e293b;
+    padding: 10px 15px;
+    border-radius: 12px;
+}
+
+/* COMMON */
+
+.page {
+    background: #1e293b;
+    border-radius: 24px;
+    padding: 35px;
+    border: 1px solid #334155;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HOME */
+
+.home {
+    text-align: center;
+}
+
+.home h1 {
+    font-size: 48px;
+    margin: 10px 0;
+}
+
+.home h1 span {
+    color: #38bdf8;
+}
+
+.description {
+    color: #94a3b8;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.level-title {
+    margin-bottom: 20px;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.level-button {
+    border: none;
+    color: white;
+    padding: 25px 10px;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.level-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.a2 {
+    background: #16a34a;
+}
+
+.b1 {
+    background: #0284c7;
+}
+
+.b2 {
+    background: #7c3aed;
+}
+
+.c1 {
+    background: #dc2626;
+}
+
+.level-button small {
+    display: block;
+    font-size: 12px;
+    margin-top: 7px;
+    opacity: 0.8;
+}
+
+/* QUIZ */
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.progress {
+    height: 9px;
+    width: 100%;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    transition: 0.3s;
+}
+
+.question {
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    width: 100%;
+    padding: 17px;
+    border: 2px solid transparent;
+    border-radius: 13px;
+    background: #334155;
+    color: white;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.answer:hover:not(:disabled) {
+    background: #475569;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.answer.correct {
+    background: #15803d;
+    border-color: #22c55e;
+}
+
+.answer.wrong {
+    background: #b91c1c;
+    border-color: #ef4444;
+}
+
+.next-button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 13px;
+    background: #38bdf8;
+    color: #082f49;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next-button:hover {
+    filter: brightness(1.1);
+}
+
+/* RESULT */
+
+.result {
+    text-align: center;
+}
+
+.result-icon {
+    font-size: 65px;
+}
+
+.result h2 {
+    font-size: 36px;
+}
+
+.final-score {
+    font-size: 65px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin: 15px 0;
+}
+
+.result-info {
+    color: #cbd5e1;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.result-info b {
+    color: white;
+}
+
+.result-message {
+    color: #94a3b8;
+    margin: 20px 0;
+}
+
+.result-button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    margin: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.play-again {
+    background: #38bdf8;
+    color: #082f49;
+}
+
+.go-home {
+    background: #334155;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .page {
+        padding: 23px 17px;
+    }
+
+    .home h1 {
+        font-size: 36px;
+    }
+
+    .levels {
+        grid-template-columns: 1fr 1fr;
+    }
+[30/08/2026 11:00] YUJAVEL: .level-button {
+        padding: 20px 5px;
+        font-size: 19px;
+    }
+
+    .question {
+        font-size: 20px;
+    }
+
+    .best {
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        ⚡ <span>CEFR</span> Battle
+    </div>
+
+    <div class="best">
+        🏆 Best:
+        <b id="bestScore">0</b>
+    </div>
+
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<div id="homePage" class="page home">
+
+    <h1>
+        CEFR <span>Battle</span> 🎯
+    </h1>
+
+    <p class="description">
+        Test your English level, earn points and beat your record!
+    </p>
+
+    <h3 class="level-title">
+        Choose your level
+    </h3>
+
+
+    <div class="levels">
+
+        <button
+            class="level-button a2"
+            onclick="startGame('A2')">
+
+            A2
+
+            <small>
+                Elementary
+            </small>
+
+        </button>
+
+
+        <button
+            class="level-button b1"
+            onclick="startGame('B1')">
+
+            B1
+
+            <small>
+                Intermediate
+            </small>
+
+        </button>
+
+
+        <button
+            class="level-button b2"
+            onclick="startGame('B2')">
+
+            B2
+
+            <small>
+                Upper-Intermediate
+            </small>
+
+        </button>
+
+
+        <button
+            class="level-button c1"
+            onclick="startGame('C1')">
+
+            C1
+
+            <small>
+                Advanced
+            </small>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= QUIZ ================= -->
+
+<div id="quizPage" class="page hidden">
+
+    <div class="quiz-top">
+
+        <span>
+            Level:
+            <b id="currentLevel">B1</b>
+        </span>
+
+        <span>
+            ⏱️
+            <b id="timer">20</b>
+        </span>
+
+        <span>
+            <b id="questionNumber">1</b>/10
+        </span>
+
+    </div>
+
+
+    <div class="progress">
+
+        <div
+            id="progressBar"
+            class="progress-bar">
+        </div>
+
+    </div>
+
+
+    <div
+        id="question"
+        class="question">
+    </div>
+
+
+    <div
+        id="answers"
+        class="answers">
+    </div>
+
+
+    <button
+        id="nextButton"
+        class="next-button hidden"
+        onclick="nextQuestion()">
+
+        Next Question →
+
+    </button>
+
+</div>
+
+
+<!-- ================= RESULT ================= -->
+
+<div id="resultPage" class="page result hidden">
+
+    <div
+        id="resultIcon"
+        class="result-icon">
+        🏆
+    </div>
+
+    <h2>
+        Battle Finished!
+    </h2>
+
+
+    <div
+        id="finalScore"
+        class="final-score">
+
+        0
+
+    </div>
+
+
+    <div class="result-info">
+
+        Level:
+        <b id="resultLevel">B1</b>
+
+        <br>
+
+        Correct answers:
+        <b id="correctAnswers">0</b>/10
+
+        <br>
+
+        Accuracy:
+        <b id="accuracy">0%</b>
+
+        <br>
+
+        Best score:
+        <b id="finalBest">0</b>
+
+    </div>
+
+
+    <div
+        id="resultMessage"
+        class="result-message">
+
+        Keep practicing!
+
+    </div>
+
+
+    <button
+        class="result-button play-again"
+        onclick="restartGame()">
+
+        🔄 Play Again
+
+    </button>
+
+
+    <button
+        class="result-button go-home"
+        onclick="goHome()">
+
+        🏠 Home
+
+    </button>
+
+</div>
+
+
+<footer>
+    CEFR Battle • Free English Practice
+</footer>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   QUESTIONS
+===================================================== */
+
+const questionsData = {
+
+A2: [
+
+{
+question: "I ___ a student.",
+answers: ["am", "is", "are", "be"],
+correct: 0
+},
+
+{
+question: "She ___ to school every day.",
+answers: ["go", "goes", "going", "gone"],
+correct: 1
+},
+
+{
+question: "There ___ two books on the table.",
+answers: ["is", "are", "am", "be"],
+correct: 1
+},
+
+{
+question: "What is the opposite of 'big'?",
+answers: ["small", "long", "high", "fast"],
+correct: 0
+},
+[30/08/2026 11:00] YUJAVEL: {
+question: "He ___ football yesterday.",
+answers: ["play", "plays", "played", "playing"],
+correct: 2
+},
+
+{
+question: "This is ___ apple.",
+answers: ["a", "an", "the", "some"],
+correct: 1
+},
+
+{
+question: "They are ___ TV now.",
+answers: ["watch", "watched", "watching", "watches"],
+correct: 2
+},
+
+{
+question: "My brother is ___ than me.",
+answers: ["tall", "taller", "tallest", "more tall"],
+correct: 1
+},
+
+{
+question: "How ___ money do you have?",
+answers: ["many", "much", "few", "lot"],
+correct: 1
+},
+
+{
+question: "I ___ coffee every morning.",
+answers: ["drink", "drinks", "drinking", "drank"],
+correct: 0
+}
+
+],
+
+
+B1: [
+
+{
+question: "If I have time, I ___ you.",
+answers: ["will call", "called", "calling", "would called"],
+correct: 0
+},
+
+{
+question: "She has worked here ___ five years.",
+answers: ["since", "for", "during", "from"],
+correct: 1
+},
+
+{
+question: "I am interested ___ learning English.",
+answers: ["on", "at", "in", "for"],
+correct: 2
+},
+
+{
+question: "He said that he ___ tired.",
+answers: ["is", "was", "were", "be"],
+correct: 1
+},
+
+{
+question: "You ___ smoke in this building.",
+answers: ["mustn't", "don't have", "could", "should to"],
+correct: 0
+},
+
+{
+question: "This book ___ by millions of people.",
+answers: ["read", "was read", "is reading", "has read"],
+correct: 1
+},
+
+{
+question: "I wish I ___ more free time.",
+answers: ["have", "had", "will have", "am having"],
+correct: 1
+},
+
+{
+question: "She is good ___ speaking English.",
+answers: ["at", "in", "on", "for"],
+correct: 0
+},
+
+{
+question: "When I arrived, they ___ dinner.",
+answers: ["had", "were having", "have", "are having"],
+correct: 1
+},
+
+{
+question: "We decided ___ home early.",
+answers: ["go", "going", "to go", "went"],
+correct: 2
+}
+
+],
+
+
+B2: [
+
+{
+question: "If I ___ you, I would accept the offer.",
+answers: ["am", "was", "were", "be"],
+correct: 2
+},
+
+{
+question: "By next year, she ___ her degree.",
+answers: ["will finish", "will have finished", "finished", "has finished"],
+correct: 1
+},
+
+{
+question: "The project ___ before the deadline.",
+answers: ["completed", "was completed", "has completing", "completes"],
+correct: 1
+},
+
+{
+question: "Despite ___ tired, he continued working.",
+answers: ["be", "being", "was", "to be"],
+correct: 1
+},
+
+{
+question: "I would rather you ___ tomorrow.",
+answers: ["come", "came", "will come", "coming"],
+correct: 1
+},
+
+{
+question: "She denied ___ the information.",
+answers: ["to leak", "leaking", "leaked", "leak"],
+correct: 1
+},
+
+{
+question: "The company needs to cut ___ costs.",
+answers: ["off", "down on", "out", "away"],
+correct: 1
+},
+
+{
+question: "Hardly ___ when the phone rang.",
+answers: ["I arrived", "had I arrived", "I had arrived", "arrived I"],
+correct: 1
+},
+
+{
+question: "He is believed ___ the country.",
+answers: ["leave", "to have left", "leaving", "left"],
+correct: 1
+},
+
+{
+question: "The more you practice, ___ you become.",
+answers: ["better", "the better", "best", "the best"],
+correct: 1
+}
+
+],
+
+
+C1: [
+
+{
+question: "Had I known about the problem, I ___.",
+answers: ["would act", "would have acted", "acted", "will act"],
+correct: 1
+},
+
+{
+question: "No sooner ___ the meeting started than the alarm rang.",
+answers: ["had", "has", "did", "was"],
+correct: 0
+},
+
+{
+question: "Her explanation was very ___.",
+answers: ["ambiguous", "obvious", "accurate", "relevant"],
+correct: 0
+},
+
+{
+question: "The proposal was rejected on the ___ that it was too expensive.",
+answers: ["grounds", "basis", "reason", "cause"],
+correct: 0
+},
+
+{
+question: "He is widely ___ as one of the best experts.",
+answers: ["regarded", "viewed", "seen", "considered"],
+correct: 0
+},
+
+{
+question: "The manager insisted that the report ___.",
+answers: ["be rewritten", "is rewritten", "was rewritten", "rewrites"],
+correct: 0
+},
+
+{
+question: "It is essential that every applicant ___ the requirements.",
+answers: ["meets", "meet", "met", "meeting"],
+correct: 1
+},
+
+{
+question: "She gave a very ___ account of what happened.",
+answers: ["comprehensive", "comprehensible", "comprehending", "comprehended"],
+correct: 0
+},
+[30/08/2026 11:00] YUJAVEL: {
+question: "The evidence was ___ to prove his involvement.",
+answers: ["insufficient", "unnecessary", "incredible", "unrelated"],
+correct: 0
+},
+
+{
+question: "His argument doesn't ___ close examination.",
+answers: ["stand up to", "stand with", "stand by", "stand over"],
+correct: 0
+}
+
+]
+
+};
+
+
+/* =====================================================
+   GAME VARIABLES
+===================================================== */
+
+let currentLevel = "";
+let gameQuestions = [];
+let currentQuestion = 0;
+let score = 0;
+let correctAnswers = 0;
+let timeLeft = 20;
+let timer = null;
+let answered = false;
+
+
+/* =====================================================
+   BEST SCORE
+===================================================== */
+
+function getBestScore() {
+
+    return Number(
+        localStorage.getItem("cefrBattleBest") || 0
+    );
+
+}
+
+
+function updateBestScore() {
+
+    document.getElementById("bestScore").textContent =
+        getBestScore();
+
+}
+
+
+/* =====================================================
+   START GAME
+===================================================== */
+
+function startGame(level) {
+
+    currentLevel = level;
+
+    gameQuestions =
+        questionsData[level].slice();
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    correctAnswers = 0;
+
+    document.getElementById("homePage")
+        .classList.add("hidden");
+
+    document.getElementById("resultPage")
+        .classList.add("hidden");
+
+    document.getElementById("quizPage")
+        .classList.remove("hidden");
+
+    document.getElementById("currentLevel")
+        .textContent = level;
+
+    showQuestion();
+
+}
+
+
+/* =====================================================
+   SHOW QUESTION
+===================================================== */
+
+function showQuestion() {
+
+    clearInterval(timer);
+
+    answered = false;
+
+    const q =
+        gameQuestions[currentQuestion];
+
+    document.getElementById("questionNumber")
+        .textContent = currentQuestion + 1;
+
+    document.getElementById("question")
+        .textContent = q.question;
+
+
+    document.getElementById("progressBar")
+        .style.width =
+        ((currentQuestion / gameQuestions.length) * 100) + "%";
+
+
+    const answersContainer =
+        document.getElementById("answers");
+
+    answersContainer.innerHTML = "";
+
+
+    q.answers.forEach(function(answer, index) {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent =
+            String.fromCharCode(65 + index)
+            + ". "
+            + answer;
+
+        button.onclick = function() {
+
+            checkAnswer(index, button);
+
+        };
+
+        answersContainer.appendChild(button);
+
+    });
+
+
+    document.getElementById("nextButton")
+        .classList.add("hidden");
+
+
+    startTimer();
+
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function startTimer() {
+
+    timeLeft = 20;
+
+    document.getElementById("timer")
+        .textContent = timeLeft;
+
+
+    timer = setInterval(function() {
+
+        timeLeft--;
+
+        document.getElementById("timer")
+            .textContent = timeLeft;
+
+
+        if(timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            checkAnswer(-1, null);
+
+        }
+
+    }, 1000);
+
+}
+
+
+/* =====================================================
+   CHECK ANSWER
+===================================================== */
+
+function checkAnswer(selected, button) {
+
+    if(answered) {
+        return;
+    }
+
+    answered = true;
+
+    clearInterval(timer);
+
+
+    const q =
+        gameQuestions[currentQuestion];
+
+
+    const buttons =
+        document.querySelectorAll(".answer");
+
+
+    buttons.forEach(function(b) {
+
+        b.disabled = true;
+
+    });
+
+
+    if(selected === q.correct) {
+
+        button.classList.add("correct");
+
+        correctAnswers++;
+
+        score +=
+            100 + (timeLeft * 5);
+
+    }
+
+    else {
+
+        if(button !== null) {
+
+            button.classList.add("wrong");
+
+        }
+
+        buttons[q.correct]
+            .classList.add("correct");
+[30/08/2026 11:00] YUJAVEL: }
+
+
+    document.getElementById("nextButton")
+        .classList.remove("hidden");
+
+}
+
+
+/* =====================================================
+   NEXT QUESTION
+===================================================== */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if(currentQuestion >= gameQuestions.length) {
+
+        finishGame();
+
+        return;
+
+    }
+
+
+    showQuestion();
+
+}
+
+
+/* =====================================================
+   FINISH GAME
+===================================================== */
+
+function finishGame() {
+
+    clearInterval(timer);
+
+
+    document.getElementById("quizPage")
+        .classList.add("hidden");
+
+    document.getElementById("resultPage")
+        .classList.remove("hidden");
+
+
+    const accuracy =
+        Math.round(
+            (correctAnswers / gameQuestions.length) * 100
+        );
+
+
+    let best =
+        getBestScore();
+
+
+    if(score > best) {
+
+        best = score;
+
+        localStorage.setItem(
+            "cefrBattleBest",
+            score
+        );
+
+    }
+
+
+    document.getElementById("finalScore")
+        .textContent = score;
+
+
+    document.getElementById("resultLevel")
+        .textContent = currentLevel;
+
+
+    document.getElementById("correctAnswers")
+        .textContent = correctAnswers;
+
+
+    document.getElementById("accuracy")
+        .textContent = accuracy + "%";
+
+
+    document.getElementById("finalBest")
+        .textContent = best;
+
+
+    let icon = "📚";
+
+    let message =
+        "Keep practicing and try again!";
+
+
+    if(accuracy >= 90) {
+
+        icon = "🏆";
+
+        message =
+            "Excellent! You are a CEFR Battle champion!";
+
+    }
+
+    else if(accuracy >= 70) {
+
+        icon = "🔥";
+
+        message =
+            "Great job! Your English is getting stronger!";
+
+    }
+
+    else if(accuracy >= 50) {
+
+        icon = "👍";
+
+        message =
+            "Good effort! Keep practicing!";
+
+    }
+
+
+    document.getElementById("resultIcon")
+        .textContent = icon;
+
+
+    document.getElementById("resultMessage")
+        .textContent = message;
+
+
+    updateBestScore();
+
+}
+
+
+/* =====================================================
+   PLAY AGAIN
+===================================================== */
+
+function restartGame() {
+
+    startGame(currentLevel);
+
+}
+
+
+/* =====================================================
+   GO HOME
+===================================================== */
+
+function goHome() {
+
+    clearInterval(timer);
+
+
+    document.getElementById("quizPage")
+        .classList.add("hidden");
+
+
+    document.getElementById("resultPage")
+        .classList.add("hidden");
+
+
+    document.getElementById("homePage")
+        .classList.remove("hidden");
+
+
+    updateBestScore();
+
+}
+
+
+/* =====================================================
+   START WEBSITE
+===================================================== */
+
+updateBestScore();
+
+</script>
+
+</body>
+</html>
